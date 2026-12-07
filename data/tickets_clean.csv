@@ -1,0 +1,21 @@
+ticket_id,tanggal,wilayah,jenis_gangguan,catatan_teknisi,teknisi,status,durasi_jam
+TKT-0001,2026-10-18,Palembang Ilir Barat,LOS,"LOS di beberapa pelanggan satu ODP. Penyebab splitter rusak, dilakukan penggantian. Kontak pelanggan: [TELEPON].",Dedi,Selesai,2.8
+TKT-0002,2026-09-24,Palembang Sukarami,Kabel putus,"Kabel fiber putus di tiang T-10. Ganti kabel sepanjang 60 meter, layanan normal kembali.",Budi,Selesai,5.9
+TKT-0003,2026-10-11,Ogan Ilir,LOS,"Lampu LOS menyala merah. Ditemukan konektor longgar di ODP, dikencangkan dan layanan pulih. Kontak pelanggan: [TELEPON].",Eko,Selesai,7.1
+TKT-0004,2026-09-11,Palembang Kertapati,LOS,"LOS di beberapa pelanggan satu ODP. Penyebab splitter rusak, dilakukan penggantian.",Fajar,Eskalasi,2.6
+TKT-0005,2026-09-25,Palembang Ilir Barat,LOS,LOS akibat kabel feeder terganggu pekerjaan galian. Dikoordinasikan dengan tim jaringan.,Gita,Selesai,6.4
+TKT-0006,2026-11-02,Palembang Ilir Barat,LOS,"LOS di beberapa pelanggan satu ODP. Penyebab splitter rusak, dilakukan penggantian.",Eko,Selesai,4.4
+TKT-0007,2026-09-18,Palembang Sukarami,Kabel putus,Ditemukan kabel putus karena tergores ranting pohon. Kabel diganti dan dirapikan.,Andi,Selesai,4.8
+TKT-0008,2026-09-25,Palembang Sukarami,Kabel putus,"Kabel fiber putus di tiang T-58. Ganti kabel sepanjang 172 meter, layanan normal kembali.",Eko,Selesai,7.8
+TKT-0009,2026-10-28,Palembang Kertapati,Konektor longgar,"Konektor kotor dan longgar. Dibersihkan dan dipasang ulang, hubungi pelanggan [NAMA] sudah normal. Kontak pelanggan: [TELEPON].",Hendra,Selesai,2.1
+TKT-0010,2026-10-29,Ogan Ilir,LOS,"LOS di beberapa pelanggan satu ODP. Penyebab splitter rusak, dilakukan penggantian.",Fajar,Selesai,3.8
+TKT-0011,2026-10-30,Palembang Plaju,Internet lambat,"Kecepatan di bawah paket. Ditemukan konfigurasi port salah, sudah diperbaiki.",Citra,Selesai,1.5
+TKT-0012,2026-11-01,Muara Enim,ONT mati,"ONT restart terus-menerus. Dilakukan reset dan update konfigurasi, kembali normal.",Dedi,Selesai,3.2
+TKT-0013,2026-11-02,Banyuasin,Redaman tinggi,Redaman kabel tinggi akibat bending parah. Pembetulan bending kabel drop core.,Andi,Dalam Proses,
+TKT-0014,2026-11-03,Lahat,Port OLT bermasalah,"Port OLT error, menunggu konfirmasi teknisi NOC pusat.",Budi,Pending,
+TKT-0015,2026-11-03,Palembang Sukarami,LOS,"Indikator LOS merah. Redaman di ODP normal, kabel patchcord diganti.",Gita,Selesai,2.0
+TKT-0016,2026-11-04,Palembang Ilir Barat,Kabel putus,Kabel fiber tersenggol truk melintas. Penyambungan ulang (splicing) 4 core.,Hendra,Selesai,5.5
+TKT-0017,2026-11-04,Ogan Ilir,ONT mati,Adaptor ONT terbakar akibat lonjakan listrik. Penggantian adaptor baru.,Eko,Selesai,1.8
+TKT-0018,2026-11-05,Palembang Plaju,Konektor longgar,Sinyal putus-putus. Pembersihan soket dan penggantian konektor SC/UPC.,Fajar,Selesai,1.2
+TKT-0019,2026-11-05,Muara Enim,Redaman tinggi,Kabel terlipat di plafon rumah pelanggan. Perapihan jalur kabel.,Citra,Dalam Proses,
+TKT-0020,2026-11-05,Banyuasin,LOS,LOS pada ODP-BYA-04. Pengecekan feeder utama oleh tim fisik.,Dedi,Eskalasi,

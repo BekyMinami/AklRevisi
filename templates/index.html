@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analisis Kerja Lapangan | Telkom Indonesia</title>
+<link rel="icon" type="image/png" href="{{ url_for('static', filename='telkom.png') }}">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{--red:#D61100;--red-dk:#b00e00;--red-bg:#fdf0ee;--ink:#1a1a1a;--grey:#5c5c5c;--mute:#7a7a7a;
+--line:#e6e6e6;--paper:#f6f6f6;--card:#fff;--ok:#2e9e5b;--warn:#e0a528;--done:#9a9a9a;
+--sans:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{font-family:var(--sans);color:var(--ink);background:var(--paper);display:grid;grid-template-columns:340px 1fr}
+aside{background:#fff;border-right:1px solid var(--line);border-top:4px solid var(--red);padding:20px 16px;overflow-y:auto;height:100vh;position:sticky;top:0}
+.logo{display:block;width:150px;height:auto;margin:2px 0 22px 4px}
+aside h2{font:600 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin:0 0 10px}
+.legend{display:flex;gap:12px;font-size:11px;color:var(--mute);margin-bottom:10px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
+.tek{border-bottom:1px solid var(--line)}
+.tek button{all:unset;cursor:pointer;display:grid;grid-template-columns:10px 1fr auto;gap:10px;align-items:center;padding:10px 4px;width:calc(100% - 8px)}
+.tek button:hover{background:var(--red-bg)}
+.nm{font-weight:500}.st{font-size:11px;color:var(--mute)}
+.num{font:500 12px var(--mono);display:flex;gap:10px}
+.num b{font-weight:500}.n-p{color:var(--ok)}.n-t{color:#c98e0a}.n-s{color:var(--done)}
+.det{padding:4px 4px 12px 24px;font:12px var(--mono);color:var(--grey)}
+.det div{padding:3px 0;border-top:1px dashed var(--line)}.det small{color:var(--mute);font-family:var(--sans)}
+main{padding:28px 36px;max-width:960px;width:100%}
+h1{font:600 26px var(--sans);margin:0 0 4px}h1 span{color:var(--red)}
+.cap{color:var(--mute);margin:0 0 22px;font-size:14px}
+.bar{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:18px}
+.bar input[type=file]{flex:1;font-size:13px}
+.btn{padding:9px 16px;border:0;border-radius:8px;background:var(--red);color:#fff;font:500 14px var(--sans);cursor:pointer}
+.btn:hover{background:var(--red-dk)}.btn:disabled{opacity:.5;cursor:wait}
+#msg{font-size:13px;color:var(--mute);margin:-8px 0 14px;min-height:18px}#msg.err{color:var(--red-dk)}
+#chat{display:flex;flex-direction:column;gap:12px;margin-bottom:90px}
+.m{padding:12px 14px;border-radius:10px;max-width:85%;white-space:pre-wrap;line-height:1.5;font-size:14.5px}
+.m.u{align-self:flex-end;background:var(--red);color:#fff}.m.a{background:var(--card);border:1px solid var(--line)}
+details{margin-top:8px;font-size:12px;color:var(--mute)}details pre{white-space:pre-wrap;font:12px var(--mono);background:var(--paper);padding:8px;border-radius:6px}
+form.ask{position:fixed;bottom:0;left:340px;right:0;background:linear-gradient(transparent,var(--paper) 30%);padding:24px 36px 20px;display:flex;gap:10px}
+form.ask input{flex:1;max-width:888px;padding:12px 14px;border:1px solid #d4d4d4;border-radius:10px;font:15px var(--sans);background:#fff}
+form.ask input:focus{outline:2px solid var(--red);border-color:var(--red)}
+@media(max-width:800px){body{grid-template-columns:1fr}aside{height:auto;position:static}form.ask{left:0}}
+</style>
+</head>
+<body>
+<aside>
+  <img class="logo" src="{{ url_for('static', filename='telkom.png') }}" alt="Telkom Indonesia">
+  <h2>Teknisi</h2>
+  <div class="legend"><span><i class="dot" style="background:var(--ok)"></i>Proses</span><span><i class="dot" style="background:var(--warn)"></i>Tertunda</span><span><i class="dot" style="background:var(--done)"></i>Selesai</span></div>
+  <div id="tek"><div class="st">Belum ada data. Unggah dan Build index.</div></div>
+</aside>
+<main>
+  <h1>Analisis Kerja Lapangan <span>(RAG)</span></h1>
+  <p class="cap">Sistem penunjang keputusan. Keputusan akhir tetap di tangan manusia.</p>
+  <div class="bar"><input id="file" type="file" accept=".xlsx,.csv"><button class="btn" id="build" onclick="build()">Build index</button></div>
+  <div id="msg"></div>
+  <div id="chat"></div>
+</main>
+<form class="ask" onsubmit="ask(event)"><input id="q" placeholder="Tanyakan sesuatu tentang data kerja lapangan..." autocomplete="off"><button class="btn">Kirim</button></form>
+<script>
+const $=id=>document.getElementById(id);
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e};
+const cls=r=>r["Dalam Proses"]>0?"var(--ok)":r.Tertunda>0?"var(--warn)":"var(--done)";
+
+function renderTek(rows){
+  const box=$("tek");box.replaceChildren();
+  if(!rows.length){box.append(el("div","st","Belum ada data. Unggah dan Build index."));return}
+  rows.forEach(r=>{
+    const w=el("div","tek"),b=el("button");
+    const d=el("i","dot");d.style.background=cls(r);d.style.margin="0";
+    const nm=el("div");nm.append(el("div","nm",r.teknisi),el("div","st",r.Kondisi));
+    const n=el("div","num");
+    [["n-p",r["Dalam Proses"]],["n-t",r.Tertunda],["n-s",r.Selesai]].forEach(([c,v])=>n.append(el("b",c,v)));
+    b.append(d,nm,n);w.append(b);box.append(w);
+    let open=null;
+    b.onclick=async()=>{
+      if(open){open.remove();open=null;return}
+      const list=await (await fetch("/api/teknisi/"+encodeURIComponent(r.teknisi))).json();
+      open=el("div","det");
+      if(!list.length)open.append(el("div","","Tidak ada tiket belum selesai."));
+      list.forEach(t=>{const x=el("div");x.append(t.ticket_id+" ",el("small","",`${t.status} · ${t.wilayah} · ${t.jenis_gangguan}`));open.append(x)});
+      w.append(open);
+    };
+  });
+}
+async function loadTek(){renderTek(await (await fetch("/api/teknisi")).json())}
+
+async function build(){
+  const f=$("file").files[0],m=$("msg");m.className="";
+  if(!f){m.className="err";m.textContent="Unggah file terlebih dahulu.";return}
+  const fd=new FormData();fd.append("file",f);
+  $("build").disabled=true;m.textContent="Membangun index...";
+  try{
+    const r=await fetch("/api/upload",{method:"POST",body:fd}),j=await r.json();
+    if(!r.ok)throw new Error(j.error);
+    m.textContent=`Index selesai dibuat: ${j.chunks} chunk.`;renderTek(j.teknisi);
+  }catch(e){m.className="err";m.textContent=e.message}
+  $("build").disabled=false;
+}
+function bubble(c,t){const b=el("div","m "+c,t);$("chat").append(b);b.scrollIntoView({block:"end"});return b}
+async function ask(e){
+  e.preventDefault();const q=$("q").value.trim();if(!q)return;$("q").value="";
+  bubble("u",q);const a=bubble("a","Menganalisis...");
+  try{
+    const r=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({question:q})});
+    const j=await r.json();if(!r.ok)throw new Error(j.error);
+    a.textContent=j.answer;
+    if(j.sources&&j.sources.length){
+      const d=el("details"),s=el("summary","","Sumber data");d.append(s);
+      j.sources.forEach(x=>d.append(el("pre","",`${x.ticket_id} | ${x.tanggal} | ${x.wilayah}\n${x.isi}`)));
+      a.append(d);
+    }
+  }catch(err){a.textContent="Error: "+err.message}
+}
+loadTek();
+</script>
+</body>
+</html>
