@@ -2,3 +2,4 @@
 __pycache__/
 chroma_db/
 .envdata/tickets_clean.csv
+.env
