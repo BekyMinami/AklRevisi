@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pusat Bantuan IndiHome | Telkom Indonesia</title>
+<link rel="icon" type="image/png" href="{{ url_for('static', filename='telkom.png') }}">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{--red:#D61100;--red-dk:#b00e00;--red-bg:#fdf0ee;--ink:#1a1a1a;--mute:#7a7a7a;--line:#e6e6e6;--paper:#f6f6f6;--ok:#2e9e5b;--warn:#e0a528;
+--sans:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+*{box-sizing:border-box}body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--paper)}
+header{background:#fff;border-top:4px solid var(--red);border-bottom:1px solid var(--line);padding:12px 28px;display:flex;align-items:center;gap:16px}
+header img{height:44px}header b{font-size:15px}header .sp{flex:1}
+.chip{font-size:13px;color:var(--mute)}.chip button{margin-left:10px}
+.wrap{max-width:960px;margin:0 auto;padding:28px 24px 60px}
+h1{font:600 24px var(--sans);margin:0 0 4px}h1 span{color:var(--red)}.cap{color:var(--mute);margin:0 0 22px;font-size:14px}
+h2{font:600 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin:26px 0 10px}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px}
+.login{max-width:380px;margin:60px auto}.login input{width:100%;padding:12px 14px;border:1px solid #d4d4d4;border-radius:10px;font:16px var(--mono);margin:10px 0 12px}
+.login input:focus,textarea:focus{outline:2px solid var(--red);border-color:var(--red)}
+.btn{padding:10px 18px;border:0;border-radius:8px;background:var(--red);color:#fff;font:500 14px var(--sans);cursor:pointer}
+.btn:hover{background:var(--red-dk)}.btn:disabled{opacity:.5;cursor:wait}.btn.ghost{background:#fff;color:var(--ink);border:1px solid #d4d4d4;padding:5px 10px;font-size:12px}
+.err{color:var(--red-dk);font-size:13px;min-height:18px;margin-top:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.node{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;position:relative}
+.node .nm{font-weight:600}.node .rl{font-size:12px;color:var(--mute);margin-top:2px}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;margin-top:8px}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+.node.pilih{border:2px solid var(--red);background:var(--red-bg)}
+.node.pilih::after{content:"Menangani keluhan Anda";position:absolute;top:-10px;left:10px;background:var(--red);color:#fff;font-size:11px;padding:2px 8px;border-radius:10px}
+textarea{width:100%;min-height:110px;padding:12px 14px;border:1px solid #d4d4d4;border-radius:10px;font:15px var(--sans);resize:vertical}
+.hasil{margin-top:14px;border-left:4px solid var(--red);line-height:1.6;font-size:14.5px}.hasil small{color:var(--mute)}
+</style>
+</head>
+<body>
+<header>
+  <img src="{{ url_for('static', filename='telkom.png') }}" alt="Telkom Indonesia">
+  <b>Pusat Bantuan IndiHome</b><span class="sp"></span>
+  {% if user %}<span class="chip">{{ user.nama }} · {{ user.nomor }}<button class="btn ghost" onclick="keluar()">Keluar</button></span>{% endif %}
+</header>
+
+{% if not user %}
+<div class="login card">
+  <h1>Masuk</h1>
+  <p class="cap" style="margin:0">Gunakan nomor IndiHome Anda.</p>
+  <input id="nomor" inputmode="numeric" placeholder="Nomor IndiHome" autocomplete="off" onkeydown="if(event.key==='Enter')masuk()">
+  <button class="btn" id="bm" onclick="masuk()" style="width:100%">Masuk</button>
+  <div class="err" id="err"></div>
+</div>
+<script>
+async function masuk(){
+  const e=document.getElementById("err");e.textContent="";
+  const r=await fetch("/pelanggan/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({nomor:document.getElementById("nomor").value})});
+  if(r.ok)location.reload();else e.textContent=(await r.json()).error;
+}
+</script>
+{% else %}
+<div class="wrap">
+  <h1>Halo, <span>{{ user.nama }}</span></h1>
+  <p class="cap">Wilayah layanan: {{ user.wilayah }}. Ceritakan keluhan Anda, kami arahkan ke petugas yang tersedia.</p>
+
+  <h2>Teknisi</h2><div class="grid" id="gt"></div>
+  <h2>Customer Service</h2><div class="grid" id="gc"></div>
+
+  <h2>Sampaikan keluhan</h2>
+  <div class="card">
+    <textarea id="kl" maxlength="1000" placeholder="Contoh: Internet saya lambat sejak kemarin, dan tagihan bulan ini lebih mahal dari biasanya."></textarea>
+    <div style="margin-top:10px"><button class="btn" id="kirim" onclick="kirim()">Kirim keluhan</button></div>
+    <div class="err" id="err"></div>
+    <div class="card hasil" id="hasil" hidden></div>
+  </div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e};
+let pilih={teknisi:null,cs:null};
+function node(n,peran,sub,aktif,label){
+  const d=el("div","node"+(pilih[peran]===n.nama?" pilih":""));
+  d.append(el("div","nm",n.nama),el("div","rl",sub));
+  const b=el("div","badge"),dot=el("i","dot");dot.style.background=aktif?"var(--ok)":"var(--warn)";
+  b.append(dot,label);d.append(b);return d;
+}
+async function muat(){
+  const r=await fetch("/api/pelanggan/node");if(r.status===401)return location.reload();
+  const j=await r.json();
+  $("gt").replaceChildren(...(j.teknisi.length?j.teknisi.map(t=>node(t,"teknisi","Teknisi lapangan",t.tersedia,t.tersedia?"Tersedia":"Sedang sibuk")):[el("div","cap","Data teknisi belum tersedia.")]));
+  $("gc").replaceChildren(...j.cs.map(c=>node(c,"cs","CS · "+c.bidang+" · "+c.jam,c.tersedia,c.tersedia?"Tersedia":"Tidak bertugas")));
+}
+async function kirim(){
+  const e=$("err");e.textContent="";$("kirim").disabled=true;
+  try{
+    const r=await fetch("/api/pelanggan/keluhan",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({keluhan:$("kl").value})});
+    const j=await r.json();if(!r.ok)throw new Error(j.error);
+    pilih={teknisi:j.teknisi,cs:j.cs};
+    const h=$("hasil");h.replaceChildren();h.hidden=false;
+    h.append(el("b","","Keluhan diterima: "+j.kode),document.createElement("br"),"Kategori: "+j.kategori);
+    const baris=t=>{h.append(document.createElement("br"),t)};
+    if(j.butuh_teknisi)baris(j.teknisi?(j.teknisi_antre?`Teknisi ${j.teknisi} sedang sibuk; keluhan Anda masuk antrean beliau.`:`Diarahkan ke teknisi ${j.teknisi}.`):"Teknisi belum tersedia; keluhan dicatat dan akan diteruskan.");
+    if(j.butuh_cs)baris(j.cs?`Diarahkan ke Customer Service ${j.cs} (${j.cs_bidang}).`:"Customer Service sedang di luar jam tugas; keluhan dicatat dan akan dihubungi kembali.");
+    $("kl").value="";await muat();
+  }catch(x){e.textContent=x.message}
+  $("kirim").disabled=false;
+}
+async function keluar(){await fetch("/pelanggan/logout",{method:"POST"});location.reload()}
+muat();setInterval(muat,15000);
+</script>
+{% endif %}
+</body>
+</html>
