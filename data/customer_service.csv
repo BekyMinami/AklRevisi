@@ -1,6 +1,6 @@
-nama,bidang,shift_mulai,shift_selesai,status
-Rina,Pembayaran,07:00,15:00,Tersedia
-Maya,Layanan,07:00,15:00,Tersedia
-Yoga,Pembayaran,15:00,23:00,Tersedia
-Sari,Umum,15:00,23:00,Tersedia
-Rahmat,Umum,23:00,07:00,Tersedia
+username,nama,bidang,shift_mulai,shift_selesai,status
+rina,Rina,Pembayaran,07:00,15:00,Tersedia
+maya,Maya,Layanan,07:00,15:00,Tersedia
+yoga,Yoga,Pembayaran,15:00,23:00,Tersedia
+sari,Sari,Umum,15:00,23:00,Tersedia
+rahmat,Rahmat,Umum,23:00,07:00,Tersedia

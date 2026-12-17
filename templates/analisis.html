@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analisis Kerja Lapangan | Telkom Indonesia</title>
+<link rel="icon" type="image/png" href="{{ url_for('static', filename='Telkom.png') }}">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{--red:#D61100;--red-dk:#b00e00;--red-bg:#fdf0ee;--ink:#1a1a1a;--grey:#5c5c5c;--mute:#7a7a7a;
+--line:#e6e6e6;--paper:#f6f6f6;--card:#fff;--ok:#2e9e5b;--warn:#e0a528;--done:#9a9a9a;
+--sans:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{font-family:var(--sans);color:var(--ink);background:var(--paper);display:grid;grid-template-columns:340px 1fr}
+aside{background:#fff;border-right:1px solid var(--line);border-top:4px solid var(--red);padding:20px 16px;overflow-y:auto;height:100vh;position:sticky;top:0}
+.logo{display:block;width:150px;height:auto;margin:2px 0 22px 4px}
+aside h2{font:600 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin:0 0 10px}
+.legend{display:flex;gap:12px;font-size:11px;color:var(--mute);margin-bottom:10px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
+.tek{border-bottom:1px solid var(--line)}
+.tek button{all:unset;cursor:pointer;display:grid;grid-template-columns:10px 1fr auto;gap:10px;align-items:center;padding:10px 4px;width:calc(100% - 8px)}
+.tek button:hover{background:var(--red-bg)}
+.nm{font-weight:500}.st{font-size:11px;color:var(--mute)}
+.num{font:500 12px var(--mono);display:flex;gap:10px}
+.num b{font-weight:500}.n-p{color:var(--ok)}.n-t{color:#c98e0a}.n-s{color:var(--done)}
+.det{padding:4px 4px 12px 24px;font:12px var(--mono);color:var(--grey)}
+.det div{padding:3px 0;border-top:1px dashed var(--line)}.det small{color:var(--mute);font-family:var(--sans)}
+main{padding:28px 36px;max-width:960px;width:100%}
+h1{font:600 26px var(--sans);margin:0 0 4px}h1 span{color:var(--red)}
+.cap{color:var(--mute);margin:0 0 22px;font-size:14px}
+.bar{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:18px}
+.bar input[type=file]{flex:1;font-size:13px}
+.btn{padding:9px 16px;border:0;border-radius:8px;background:var(--red);color:#fff;font:500 14px var(--sans);cursor:pointer}
+.btn:hover{background:var(--red-dk)}.btn:disabled{opacity:.5;cursor:wait}
+#msg{font-size:13px;color:var(--mute);margin:-8px 0 14px;min-height:18px}#msg.err{color:var(--red-dk)}
+#chat{display:flex;flex-direction:column;gap:12px;margin-bottom:90px}
+.m{padding:12px 14px;border-radius:10px;max-width:85%;white-space:pre-wrap;line-height:1.5;font-size:14.5px}
+.m.u{align-self:flex-end;background:var(--red);color:#fff}.m.a{background:var(--card);border:1px solid var(--line)}
+details{margin-top:8px;font-size:12px;color:var(--mute)}details pre{white-space:pre-wrap;font:12px var(--mono);background:var(--paper);padding:8px;border-radius:6px}
+form.ask{position:fixed;bottom:0;left:340px;right:0;background:linear-gradient(transparent,var(--paper) 30%);padding:24px 36px 20px;display:flex;gap:10px}
+form.ask input{flex:1;max-width:888px;padding:12px 14px;border:1px solid #d4d4d4;border-radius:10px;font:15px var(--sans);background:#fff}
+form.ask input:focus{outline:2px solid var(--red);border-color:var(--red)}
+.plink{display:block;margin:18px 4px 0;font-size:12px;color:var(--red);text-decoration:none}
+.klh{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:18px;font-size:14px}
+.klh summary{cursor:pointer;font-weight:500}.klh .row{padding:8px 0;border-top:1px dashed var(--line);font-size:13px}.klh .row small{color:var(--mute)}
+@media(max-width:800px){body{grid-template-columns:1fr}aside{height:auto;position:static}form.ask{left:0}}
+</style>
+</head>
+<body>
+<aside>
+  <img class="logo" src="{{ url_for('static', filename='Telkom.png') }}" alt="Telkom Indonesia">
+  <h2>Teknisi</h2>
+  <div class="legend"><span><i class="dot" style="background:var(--ok)"></i>Proses</span><span><i class="dot" style="background:var(--warn)"></i>Tertunda</span><span><i class="dot" style="background:var(--done)"></i>Selesai</span></div>
+  <div id="tek"><div class="st">Statistik tiket lapangan belum diimpor. Chatbot tetap dapat membaca keluhan dan status teknisi live.</div></div>
+  <a class="plink" href="/cs">Kembali ke Dashboard CS &rarr;</a>
+</aside>
+<main>
+  <h1>Analisis Kerja Lapangan <span>(RAG)</span></h1>
+  <p class="cap">Chatbot dibatasi pada dataset keluhan_100.csv dan data operasional helpdesk. Tidak perlu menekan Build Index untuk membaca keluhan pelanggan.</p>
+  <details class="klh"><summary>Keluhan pelanggan (<span id="nk">0</span>)</summary><div id="klhlist"></div></details>
+  <div id="chat"></div>
+</main>
+<form class="ask" onsubmit="ask(event)"><input id="q" placeholder="Tanyakan keluhan terbaru, status teknisi, atau analisis gangguan..." autocomplete="off"><button class="btn">Kirim</button></form>
+<script>
+const $=id=>document.getElementById(id);
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e};
+function renderTek(rows){
+  const box=$("tek");box.replaceChildren();
+  if(!rows.length){box.append(el("div","st","Belum ada data teknisi."));return}
+  rows.forEach(r=>{
+    const w=el("div","tek"),b=el("button");
+    const d=el("i","dot");d.style.background=r.tersedia?"var(--ok)":"var(--warn)";d.style.margin="0";
+    const nm=el("div");nm.append(el("div","nm",r.nama),el("div","st",(r.tersedia?"Tersedia":"Tidak tersedia")+" · "+(r.wilayah_utama||"Wilayah belum diatur")));
+    const n=el("div","num",String(r.beban));b.append(d,nm,n);w.append(b);box.append(w);
+    let open=null;b.onclick=async()=>{if(open){open.remove();open=null;return}const list=await(await fetch("/api/teknisi/"+encodeURIComponent(r.nama))).json();open=el("div","det");if(!list.length)open.append(el("div","","Tidak ada keluhan aktif."));list.forEach(t=>open.append(el("div","",`${t.nama} · ${t.status} · ${t.wilayah}
+${t.isi}`)));w.append(open)};
+  });
+}
+async function loadTek(){renderTek(await(await fetch("/api/teknisi")).json())}
+function bubble(c,t){const b=el("div","m "+c,t);$("chat").append(b);b.scrollIntoView({block:"end"});return b}
+async function ask(e){
+  e.preventDefault();const q=$("q").value.trim();if(!q)return;$("q").value="";
+  bubble("u",q);const a=bubble("a","Menganalisis...");
+  try{
+    const r=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},credentials:"same-origin",body:JSON.stringify({question:q})});
+    const raw=await r.text();
+    let j;
+    try { j=JSON.parse(raw); }
+    catch(parseErr) {
+      const preview=(raw||"").replace(/\s+/g," ").slice(0,180);
+      if (r.redirected || /<\s*!doctype|<\s*html/i.test(raw)) {
+        throw new Error("Server mengirim halaman HTML, bukan JSON. Sesi mungkin berakhir atau terjadi error Flask. Muat ulang halaman; jika berulang, periksa terminal Flask.");
+      }
+      throw new Error("Respons server bukan JSON (HTTP "+r.status+"): "+preview);
+    }
+    if(!r.ok)throw new Error(j.error||("HTTP "+r.status));
+    a.textContent=j.answer||"Server tidak mengirim jawaban.";
+    if(j.sources&&j.sources.length){
+      const d=el("details"),s=el("summary","","Sumber data");d.append(s);
+      j.sources.forEach(x=>d.append(el("pre","",`${x.ticket_id} | ${x.tanggal} | ${x.wilayah}\n${x.isi}`)));
+      a.append(d);
+    }
+  }catch(err){
+    console.error("Gagal memproses chatbot:",err);
+    a.textContent="Error: Terjadi kesalahan saat memproses chatbot. Periksa terminal Flask untuk detailnya.";
+  }
+}
+async function loadKlh(){
+  const list=await (await fetch("/api/keluhan")).json();$("nk").textContent=list.length;
+  const box=$("klhlist");box.replaceChildren();
+  list.forEach(k=>{const r=el("div","row");
+    r.append(`KLH-${String(k.id).padStart(4,"0")} · ${k.nama} (${k.wilayah}) `,el("small","",`${k.waktu} · ${k.kategori} → ${[k.teknisi&&"Teknisi "+k.teknisi,k.cs&&"CS "+k.cs].filter(Boolean).join(" & ")||"-"}`),document.createElement("br"),k.isi);box.append(r)});
+}
+async function heartbeat(){await fetch("/api/cs/heartbeat",{method:"POST"}).catch(()=>{})}
+heartbeat();setInterval(heartbeat,30000);loadTek();loadKlh();setInterval(loadKlh,20000);
+</script>
+</body>
+</html>

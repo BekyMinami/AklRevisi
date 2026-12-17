@@ -1,13 +1,13 @@
-kode_teknisi,nama,wilayah_utama,spesialisasi,no_hp,status
-TKN-01,Andi,Palembang Ilir Barat,Splicing & Kabel Drop,081271001001,Aktif
-TKN-02,Budi,Palembang Sukarami,ONT & Redaman ODP,081271001002,Aktif
-TKN-03,Citra,Palembang Plaju,Port OLT & Konfigurasi,081271001003,Aktif
-TKN-04,Dedi,Palembang Kertapati,Splicing & Kabel Drop,081271001004,Aktif
-TKN-05,Eko,Banyuasin,LOS & Splitter ODP,081271001005,Aktif
-TKN-06,Fajar,Ogan Ilir,ONT & Redaman ODP,081271001006,Aktif
-TKN-07,Gita,Muara Enim,Splicing & Kabel Drop,081271001007,Aktif
-TKN-08,Hendra,Lahat,LOS & Splitter ODP,081271001008,Aktif
-TKN-09,Indra,Palembang Ilir Barat,ONT & Redaman ODP,081271001009,Aktif
-TKN-10,Joko,Palembang Sukarami,Splicing & Kabel Drop,081271001010,Cuti
-TKN-11,Kartika,Palembang Plaju,ONT & Redaman ODP,081271001011,Aktif
-TKN-12,Lukman,Banyuasin,Port OLT & Konfigurasi,081271001012,Aktif
+kode_teknisi,nama,wilayah_utama,spesialisasi,no_hp
+TKN-01,Andi,Pasar Muara Bungo,Splicing & Kabel Drop,081271001001
+TKN-02,Budi,Rimbo Tengah,ONT & Redaman ODP,081271001002
+TKN-03,Citra,Bungo Dani,Port OLT & Konfigurasi,081271001003
+TKN-04,Dedi,Bathin III,Splicing & Kabel Drop,081271001004
+TKN-05,Eko,Bathin III Ulu,LOS & Splitter ODP,081271001005
+TKN-06,Fajar,Bathin III Babeko,ONT & Redaman ODP,081271001006
+TKN-07,Gita,Tanah Sepenggal,Splicing & Kabel Drop,081271001007
+TKN-08,Hendra,Tanah Tumbuh,LOS & Splitter ODP,081271001008
+TKN-09,Indra,Pasar Muara Bungo,ONT & Redaman ODP,081271001009
+TKN-10,Joko,Rimbo Tengah,Splicing & Kabel Drop,081271001010
+TKN-11,Kartika,Bungo Dani,ONT & Redaman ODP,081271001011
+TKN-12,Lukman,Bathin III Ulu,Port OLT & Konfigurasi,081271001012

@@ -1,110 +1,153 @@
 <!doctype html>
 <html lang="id">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pusat Bantuan IndiHome | Telkom Indonesia</title>
-<link rel="icon" type="image/png" href="{{ url_for('static', filename='telkom.png') }}">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portal Pelanggan | IndiHome</title>
+<link rel="icon" type="image/png" href="{{ url_for('static', filename='Telkom.png') }}">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <style>
-:root{--red:#D61100;--red-dk:#b00e00;--red-bg:#fdf0ee;--ink:#1a1a1a;--mute:#7a7a7a;--line:#e6e6e6;--paper:#f6f6f6;--ok:#2e9e5b;--warn:#e0a528;
---sans:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
-*{box-sizing:border-box}body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--paper)}
-header{background:#fff;border-top:4px solid var(--red);border-bottom:1px solid var(--line);padding:12px 28px;display:flex;align-items:center;gap:16px}
-header img{height:44px}header b{font-size:15px}header .sp{flex:1}
-.chip{font-size:13px;color:var(--mute)}.chip button{margin-left:10px}
-.wrap{max-width:960px;margin:0 auto;padding:28px 24px 60px}
-h1{font:600 24px var(--sans);margin:0 0 4px}h1 span{color:var(--red)}.cap{color:var(--mute);margin:0 0 22px;font-size:14px}
-h2{font:600 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin:26px 0 10px}
-.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px}
-.login{max-width:380px;margin:60px auto}.login input{width:100%;padding:12px 14px;border:1px solid #d4d4d4;border-radius:10px;font:16px var(--mono);margin:10px 0 12px}
-.login input:focus,textarea:focus{outline:2px solid var(--red);border-color:var(--red)}
-.btn{padding:10px 18px;border:0;border-radius:8px;background:var(--red);color:#fff;font:500 14px var(--sans);cursor:pointer}
-.btn:hover{background:var(--red-dk)}.btn:disabled{opacity:.5;cursor:wait}.btn.ghost{background:#fff;color:var(--ink);border:1px solid #d4d4d4;padding:5px 10px;font-size:12px}
-.err{color:var(--red-dk);font-size:13px;min-height:18px;margin-top:8px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
-.node{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;position:relative}
-.node .nm{font-weight:600}.node .rl{font-size:12px;color:var(--mute);margin-top:2px}
-.badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;margin-top:8px}
-.dot{width:8px;height:8px;border-radius:50%;display:inline-block}
-.node.pilih{border:2px solid var(--red);background:var(--red-bg)}
-.node.pilih::after{content:"Menangani keluhan Anda";position:absolute;top:-10px;left:10px;background:var(--red);color:#fff;font-size:11px;padding:2px 8px;border-radius:10px}
-textarea{width:100%;min-height:110px;padding:12px 14px;border:1px solid #d4d4d4;border-radius:10px;font:15px var(--sans);resize:vertical}
-.hasil{margin-top:14px;border-left:4px solid var(--red);line-height:1.6;font-size:14.5px}.hasil small{color:var(--mute)}
+:root{--red:#D61100;--dark:#b00e00;--ink:#202124;--muted:#73777d;--line:#e5e7eb;--paper:#f5f6f8;--green:#16834a;--amber:#a96b00;--sans:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans)}header{height:68px;background:#fff;border-top:4px solid var(--red);border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 max(22px,calc((100% - 920px)/2));gap:14px}header img{width:42px;height:42px;object-fit:contain}header strong{font-size:15px}header .right{margin-left:auto;color:var(--muted);font-size:13px}header .nav{margin-left:14px;font-size:13px;white-space:nowrap}a{color:var(--red);text-decoration:none}.wrap{max-width:760px;margin:36px auto;padding:0 18px}.card{background:white;border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:0 4px 18px #17203308}.login{max-width:440px;margin:56px auto}.eyebrow{font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--red)}h1{font-size:25px;margin:8px 0}p.muted{color:var(--muted);font-size:14px;line-height:1.6}.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0 12px}.choice{border:1px solid var(--line);border-radius:9px;padding:12px;cursor:pointer;font-size:14px}.choice:has(input:checked){border-color:var(--red);background:#fff7f6}.choice input{accent-color:var(--red);margin-right:7px}input[type=text],input[type=password],textarea{width:100%;padding:12px 13px;border:1px solid #d5d8dd;border-radius:9px;font:15px var(--sans);margin:8px 0 12px}input:focus,textarea:focus{outline:2px solid #f5b5ae;border-color:var(--red)}textarea{min-height:125px;resize:vertical}.btn{border:0;border-radius:9px;background:var(--red);color:white;padding:11px 17px;font:500 14px var(--sans);cursor:pointer}.btn:hover{background:var(--dark)}.btn:disabled{opacity:.55;cursor:wait}.btn.secondary{background:white;color:var(--ink);border:1px solid var(--line)}.error{color:var(--red);font-size:13px;min-height:18px}.topline{display:flex;align-items:center;justify-content:space-between;gap:14px}.section{margin-top:22px}.result{border-left:4px solid var(--red);background:#fff;border-radius:10px;padding:16px;margin-top:16px;line-height:1.7;font-size:14px}.result .person{font-weight:600}.pill{display:inline-block;border-radius:30px;padding:3px 9px;background:#f1f3f5;font-size:12px;margin:4px 4px 4px 0}.repeat{background:#fff7e6;border-left-color:#d18a00}.footer{text-align:center;color:var(--muted);font-size:13px;margin-top:18px}@media(max-width:520px){.choices{grid-template-columns:1fr}header{padding:0 16px}.wrap{margin-top:22px}}
+</style>
+
+<style>
+
+.site-footer{margin-top:38px;background:linear-gradient(110deg,#d61100 0%,#ed3b16 58%,#f36b21 100%);color:#fff;padding:28px 22px}
+.site-footer .footer-inner{max-width:1400px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:28px}
+.site-footer .footer-main{flex:1;min-width:0}
+.site-footer .footer-title{font-weight:700;font-size:15px;margin-bottom:13px}
+.site-footer .footer-links{display:flex;flex-wrap:wrap;gap:10px 22px}
+.site-footer a{color:#fff;text-decoration:none;font-size:13px}
+.site-footer a:hover{color:#fff3d9;text-decoration:underline}
+.site-footer .copyright{font-size:11px;color:#ffe3dc;margin-top:16px}
+.site-footer .footer-logo{width:104px;height:66px;object-fit:contain;flex:0 0 auto;padding:5px;background:#fff;border-radius:8px}
+@media(max-width:600px){.site-footer .footer-inner{align-items:flex-start}.site-footer .footer-logo{width:76px;height:54px}.site-footer .footer-links{gap:12px}}
+
 </style>
 </head>
 <body>
-<header>
-  <img src="{{ url_for('static', filename='telkom.png') }}" alt="Telkom Indonesia">
-  <b>Pusat Bantuan IndiHome</b><span class="sp"></span>
-  {% if user %}<span class="chip">{{ user.nama }} · {{ user.nomor }}<button class="btn ghost" onclick="keluar()">Keluar</button></span>{% endif %}
-</header>
+<header><img src="{{ url_for('static', filename='Telkom.png') }}" alt="Telkom"><strong>Pusat Bantuan IndiHome</strong><span class="right">Portal Pelanggan</span><a class="nav" href="{{ url_for('index') }}">Beranda</a><a class="nav" href="{{ url_for('unified_login') }}">Portal CS</a></header>
 
-{% if not user %}
-<div class="login card">
-  <h1>Masuk</h1>
-  <p class="cap" style="margin:0">Gunakan nomor IndiHome Anda.</p>
-  <input id="nomor" inputmode="numeric" placeholder="Nomor IndiHome" autocomplete="off" onkeydown="if(event.key==='Enter')masuk()">
-  <button class="btn" id="bm" onclick="masuk()" style="width:100%">Masuk</button>
-  <div class="err" id="err"></div>
-</div>
-<script>
-async function masuk(){
-  const e=document.getElementById("err");e.textContent="";
-  const r=await fetch("/pelanggan/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({nomor:document.getElementById("nomor").value})});
-  if(r.ok)location.reload();else e.textContent=(await r.json()).error;
-}
-</script>
-{% else %}
 <div class="wrap">
-  <h1>Halo, <span>{{ user.nama }}</span></h1>
-  <p class="cap">Wilayah layanan: {{ user.wilayah }}. Ceritakan keluhan Anda, kami arahkan ke petugas yang tersedia.</p>
-
-  <h2>Teknisi</h2><div class="grid" id="gt"></div>
-  <h2>Customer Service</h2><div class="grid" id="gc"></div>
-
-  <h2>Sampaikan keluhan</h2>
-  <div class="card">
-    <textarea id="kl" maxlength="1000" placeholder="Contoh: Internet saya lambat sejak kemarin, dan tagihan bulan ini lebih mahal dari biasanya."></textarea>
-    <div style="margin-top:10px"><button class="btn" id="kirim" onclick="kirim()">Kirim keluhan</button></div>
-    <div class="err" id="err"></div>
-    <div class="card hasil" id="hasil" hidden></div>
-  </div>
+<div class="topline"><div><div class="eyebrow">Akun pelanggan</div><h1>Halo, {{ user.nama }}</h1><p class="muted">{{ user.alamat or user.wilayah }} · ID IndiHome {{ user.nomor }} · Telepon {{ user.no_telepon }}</p></div><button class="btn secondary" onclick="keluar()">Keluar</button></div>
+<div class="card section"><h2 style="margin:0 0 8px">Sampaikan keluhan</h2><p class="muted" style="margin-top:0">Jelaskan kendala yang Anda alami. Sistem akan menentukan petugas yang menangani berdasarkan jenis keluhan dan ketersediaan petugas.</p>
+<textarea id="keluhan" maxlength="1000" placeholder="Contoh: Internet di rumah mati sejak pagi dan lampu LOS modem menyala merah."></textarea><button class="btn" id="sendBtn" onclick="kirim()">Kirim keluhan</button><div class="error" id="err"></div><div id="hasil" hidden></div></div>
+<div class="card section"><div class="topline"><h2 style="margin:0">Riwayat keluhan saya</h2><button class="btn secondary" onclick="loadRiwayat()">Perbarui</button></div><div id="riwayat" style="margin-top:12px"><p class="muted">Memuat riwayat...</p></div></div>
+<div class="footer">Setiap keluhan tersimpan pada akun pelanggan dan diteruskan ke dashboard Customer Service.</div>
 </div>
 <script>
 const $=id=>document.getElementById(id);
-const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e};
-let pilih={teknisi:null,cs:null};
-function node(n,peran,sub,aktif,label){
-  const d=el("div","node"+(pilih[peran]===n.nama?" pilih":""));
-  d.append(el("div","nm",n.nama),el("div","rl",sub));
-  const b=el("div","badge"),dot=el("i","dot");dot.style.background=aktif?"var(--ok)":"var(--warn)";
-  b.append(dot,label);d.append(b);return d;
-}
-async function muat(){
-  const r=await fetch("/api/pelanggan/node");if(r.status===401)return location.reload();
-  const j=await r.json();
-  $("gt").replaceChildren(...(j.teknisi.length?j.teknisi.map(t=>node(t,"teknisi","Teknisi lapangan",t.tersedia,t.tersedia?"Tersedia":"Sedang sibuk")):[el("div","cap","Data teknisi belum tersedia.")]));
-  $("gc").replaceChildren(...j.cs.map(c=>node(c,"cs","CS · "+c.bidang+" · "+c.jam,c.tersedia,c.tersedia?"Tersedia":"Tidak bertugas")));
-}
-async function kirim(){
-  const e=$("err");e.textContent="";$("kirim").disabled=true;
-  try{
-    const r=await fetch("/api/pelanggan/keluhan",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({keluhan:$("kl").value})});
-    const j=await r.json();if(!r.ok)throw new Error(j.error);
-    pilih={teknisi:j.teknisi,cs:j.cs};
-    const h=$("hasil");h.replaceChildren();h.hidden=false;
-    h.append(el("b","","Keluhan diterima: "+j.kode),document.createElement("br"),"Kategori: "+j.kategori);
-    const baris=t=>{h.append(document.createElement("br"),t)};
-    if(j.butuh_teknisi)baris(j.teknisi?(j.teknisi_antre?`Teknisi ${j.teknisi} sedang sibuk; keluhan Anda masuk antrean beliau.`:`Diarahkan ke teknisi ${j.teknisi}.`):"Teknisi belum tersedia; keluhan dicatat dan akan diteruskan.");
-    if(j.butuh_cs)baris(j.cs?`Diarahkan ke Customer Service ${j.cs} (${j.cs_bidang}).`:"Customer Service sedang di luar jam tugas; keluhan dicatat dan akan dihubungi kembali.");
-    $("kl").value="";await muat();
-  }catch(x){e.textContent=x.message}
-  $("kirim").disabled=false;
-}
-async function keluar(){await fetch("/pelanggan/logout",{method:"POST"});location.reload()}
-muat();setInterval(muat,15000);
+async function loadRiwayat(){const box=$('riwayat');try{const r=await fetch('/api/pelanggan/riwayat');const rows=await r.json();if(!r.ok)throw Error(rows.error||'Gagal memuat');box.replaceChildren();if(!rows.length){box.textContent='Belum ada riwayat keluhan.';return}rows.forEach(k=>{const card=document.createElement('div');card.style.cssText='border-top:1px solid #e5e7eb;padding:13px 0;font-size:14px';const h=document.createElement('b');h.textContent='KLH-'+String(k.id).padStart(4,'0')+' · '+(k.status||'Menunggu');const p=document.createElement('p');p.style.cssText='white-space:pre-wrap;margin:7px 0;color:#202124';p.textContent=k.isi;const m=document.createElement('small');m.style.color='#73777d';m.textContent=[k.waktu,k.kategori,'CS: '+(k.cs||'Menunggu penugasan'),'Teknisi: '+(k.teknisi||'-')].join(' · ');card.append(h,p,m);if(k.kesimpulan){const q=document.createElement('p');q.textContent='Kesimpulan keluhan berulang: '+k.kesimpulan;card.append(q)}box.append(card)})}catch(e){box.textContent=e.message}}
+function tambah(baris,label,value){if(!value)return;const p=document.createElement('p');p.innerHTML='';const b=document.createElement('b');b.textContent=label+': ';p.append(b,document.createTextNode(value));baris.append(p)}
+async function kirim(){const btn=$('sendBtn'),err=$('err'),box=$('hasil');err.textContent='';box.hidden=true;btn.disabled=true;try{const r=await fetch('/api/pelanggan/keluhan',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({keluhan:$('keluhan').value})});const j=await r.json();if(!r.ok)throw Error(j.error||'Keluhan gagal dikirim');box.className='result'+(j.berulang?' repeat':'');box.replaceChildren();const title=document.createElement('b');title.textContent='Keluhan diterima · '+j.kode;box.append(title);tambah(box,'Kategori',j.kategori);if(j.butuh_teknisi)tambah(box,'Teknisi yang menangani',j.teknisi||(j.teknisi_antre?'Menunggu antrean':'Belum tersedia'));if(j.butuh_cs)tambah(box,'Customer Service',j.cs?j.cs+' ('+(j.cs_bidang||'')+')':'Belum tersedia, akan ditindaklanjuti');if(!j.butuh_teknisi&&!j.butuh_cs)tambah(box,'Status','Keluhan dicatat untuk ditinjau petugas');if(j.berulang){const h=document.createElement('p');h.textContent='Keluhan serupa telah dilaporkan lebih dari dua kali. Sistem membuat kesimpulan otomatis:';box.append(h);const q=document.createElement('blockquote');q.textContent=j.kesimpulan||'Keluhan berulang terdeteksi.';box.append(q)}box.hidden=false;$('keluhan').value='';loadRiwayat()}catch(e){err.textContent=e.message}finally{btn.disabled=false}}
+loadRiwayat();
+async function keluar(){await fetch('/pelanggan/logout',{method:'POST'});location.reload()}
 </script>
-{% endif %}
-</body>
-</html>
+
+
+<style>
+
+.presence-side {
+    position: sticky;
+    top: 0px;
+
+
+    width: 245px;
+    height: fit-content;
+    max-height: calc(100vh - 40px);
+    overflow-y: auto;
+
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+  
+
+    box-shadow: 0 5px 20px #17203312;
+    z-index: 10;
+    flex-shrink: 0;
+}
+
+.presence-side h3 {
+    font-size: 14px;
+    margin: 0 0 8px;
+}
+
+.presence-person {
+    font-size: 12px;
+    padding: 8px 0;
+    border-top: 1px solid #eee;
+    display: flex;
+    justify-content: space-between;
+    gap: 6px;
+}
+
+.presence-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #aaa;
+    margin-right: 5px;
+}
+
+.presence-dot.on {
+    background: #16834a;
+}
+
+.presence-dot.busy {
+    background: #d18a00;
+}
+
+.presence-block + .presence-block {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid #e5e7eb;
+}
+
+.presence-note {
+    font-size: 11px;
+    color: var(--muted);
+    margin: 8px 0 0;
+}
+
+/* Tampilan tablet dan mobile */
+@media (max-width: 1100px) {
+    .presence-side {
+        position: static;
+        width: auto;
+        max-width: 760px;
+        max-height: none;
+        overflow: visible;
+        margin: 16px auto;
+    }
+}
+
+</style>
+<script>
+function presenceRow(box,nama,detail,status,kind){const d=document.createElement('div');d.className='presence-person';const left=document.createElement('span');const dot=document.createElement('i');dot.className='presence-dot'+(kind?' '+kind:'');left.append(dot,document.createTextNode(nama+(detail?' · '+detail:'')));const label=document.createElement('b');label.textContent=status;d.append(left,label);box.append(d)}
+async function loadPresence(){try{const [cr,tr]=await Promise.all([fetch('/api/cs/status'),fetch('/api/pelanggan/node')]);if(!cr.ok||!tr.ok)throw Error('Gagal memuat');const csRows=await cr.json();const node=await tr.json();const csBox=document.getElementById('csPresence');csBox.replaceChildren();const active=csRows.filter(c=>c.aktif_login);active.forEach(c=>presenceRow(csBox,c.nama,c.bidang,c.tersedia?'Siap melayani':'Aktif', 'on'));if(!active.length)csBox.textContent='Belum ada CS yang login.';
+const techBox=document.getElementById('technicianPresence');techBox.replaceChildren();const techRows=node.teknisi||[];techRows.forEach(t=>{let label='Siap menangani',kind='on';if((t.status_master||'Aktif').toLowerCase()!=='aktif'){label='Tidak aktif';kind=''}else if(!t.tersedia){label='Sedang penuh';kind='busy'}presenceRow(techBox,t.nama,t.wilayah_utama,label,kind)});if(!techRows.length)techBox.textContent='Data teknisi belum tersedia.';
+}catch(e){document.getElementById('csPresence').textContent='Status CS tidak tersedia.';document.getElementById('technicianPresence').textContent='Status teknisi tidak tersedia.'}}
+loadPresence();
+</script>
+
+
+<footer class="site-footer">
+ <div class="footer-inner">
+  <div class="footer-main">
+   <div class="footer-title">IndiHome Helpdesk · Kabupaten Bungo</div>
+   <nav class="footer-links" aria-label="Navigasi footer">
+    <a href="/">Beranda</a>
+    <a href="/cs">Dashboard</a>
+    <a href="/cs/data/cs">Data CS</a>
+    <a href="/cs/data/customer">Data Customer</a>
+    <a href="/cs/data/teknisi">Data Teknisi</a>
+    <a href="/pelanggan">Portal Pelanggan</a>
+    <a href="/login">Portal Login</a>
+   </nav>
+   <div class="copyright">© 2026 IndiHome Helpdesk · Sistem Pengelolaan Keluhan dan Data Operasional</div>
+  </div>
+  <img class="footer-logo" src="{{ url_for('static', filename='Telkom.png') }}" alt="Logo Telkom">
+ </div>
+</footer>
+</body></html>

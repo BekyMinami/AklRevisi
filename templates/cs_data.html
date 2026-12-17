@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Data {{ jenis|capitalize }} | IndiHome</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f8;color:#202124;font-family:Arial,sans-serif}header{background:#fff;border-top:4px solid #d61100;border-bottom:1px solid #e5e7eb;padding:17px 26px;display:flex;gap:22px;align-items:center;flex-wrap:wrap}header b{white-space:nowrap}nav{display:flex;gap:18px;flex:1;flex-wrap:wrap}a{color:#555;text-decoration:none;font-size:13px}a:hover,a.active{color:#d61100;font-weight:bold}.who{font-size:12px;color:#777}.wrap{max-width:1400px;margin:26px auto;padding:0 22px}.head{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}h1{font-size:24px;margin:0}.muted{color:#777;font-size:13px}.card{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:18px;margin-top:18px}.btn{border:0;border-radius:7px;padding:9px 13px;background:#d61100;color:#fff;cursor:pointer;font-size:13px}.btn.gray{background:#fff;color:#202124;border:1px solid #ddd}.btn.danger{background:#fff0ee;color:#b00e00;border:1px solid #ffd5cf}.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0}.toolbar input,.toolbar select{padding:10px;border:1px solid #ddd;border-radius:7px;min-width:210px}table{width:100%;border-collapse:collapse;min-width:700px;font-size:13px}th,td{text-align:left;padding:11px 10px;border-bottom:1px solid #eee;vertical-align:top}th{background:#f8f8f9;color:#555;white-space:nowrap}.table-wrap{overflow:auto}.actions{white-space:nowrap;display:flex;gap:6px}.modal{display:none;position:fixed;inset:0;background:#0006;z-index:5;place-items:center;padding:15px}.modal.show{display:grid}.dialog{background:white;border-radius:12px;padding:22px;width:min(650px,96vw);max-height:90vh;overflow:auto}.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.fields label{font-size:12px;color:#555}.fields input,.fields select{width:100%;padding:10px;border:1px solid #d7d9dd;border-radius:7px;margin-top:5px}.buttons{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.footer{text-align:center;padding:24px;color:#777;font-size:12px}@media(max-width:600px){.fields{grid-template-columns:1fr}header{padding:14px}}
+</style>
+<style>
+
+.site-footer{margin-top:38px;background:linear-gradient(110deg,#d61100 0%,#ed3b16 58%,#f36b21 100%);color:#fff;padding:28px 22px}
+.site-footer .footer-inner{max-width:1400px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:28px}
+.site-footer .footer-main{flex:1;min-width:0}
+.site-footer .footer-title{font-weight:700;font-size:15px;margin-bottom:13px}
+.site-footer .footer-links{display:flex;flex-wrap:wrap;gap:10px 22px}
+.site-footer a{color:#fff;text-decoration:none;font-size:13px}
+.site-footer a:hover{color:#fff3d9;text-decoration:underline}
+.site-footer .copyright{font-size:11px;color:#ffe3dc;margin-top:16px}
+.site-footer .footer-logo{width:104px;height:66px;object-fit:contain;flex:0 0 auto;padding:5px;background:#fff;border-radius:8px}
+@media(max-width:600px){.site-footer .footer-inner{align-items:flex-start}.site-footer .footer-logo{width:76px;height:54px}.site-footer .footer-links{gap:12px}}
+
+</style>
+</head><body>
+<header><b>IndiHome · Customer Service</b><nav><a href="/cs">Beranda</a><a class="{{ 'active' if jenis=='cs' else '' }}" href="/cs/data/cs">Data CS</a><a class="{{ 'active' if jenis=='customer' else '' }}" href="/cs/data/customer">Data Customer</a><a class="{{ 'active' if jenis=='teknisi' else '' }}" href="/cs/data/teknisi">Data Teknisi</a></nav><span class="who">{{ cs.nama }}</span><button class="btn gray" onclick="logout()">Keluar</button></header>
+<div class="wrap"><div class="head"><div><h1>Data {{ {'cs':'Customer Service','customer':'Customer','teknisi':'Teknisi'}[jenis] }}</h1><p class="muted">Tambah, lihat, ubah, dan hapus data master.</p></div><button class="btn" onclick="openForm()">+ Tambah data</button></div>
+<section class="card">
+<div class="toolbar">
+<input id="search" type="search" placeholder="Cari data..." oninput="render()">
+{% if jenis == 'customer' %}<select id="filterKecamatan" onchange="render()"><option value="">Semua kecamatan Kabupaten Bungo</option>{% for k in kecamatan %}<option>{{ k }}</option>{% endfor %}</select>{% endif %}
+</div><div class="table-wrap"><table><thead id="thead"></thead><tbody id="tbody"></tbody></table></div><p class="muted" id="info"></p></section></div>
+
+<div class="modal" id="modal"><div class="dialog"><h2 id="title">Tambah data</h2><form id="dataForm" onsubmit="save(event)"><input type="hidden" id="oldKey"><div class="fields" id="fields"></div><p class="muted" id="error"></p><div class="buttons"><button type="button" class="btn gray" onclick="closeForm()">Batal</button><button class="btn" id="saveBtn">Simpan</button></div></form></div></div>
+<script>
+const TYPE={{ jenis|tojson }};
+const KEC={{ kecamatan|tojson }};
+const configs={
+ cs:[['username','Username CS','text'],['nama','Nama lengkap','text'],['bidang','Bidang','select',['Umum','Pembayaran','Layanan']],['shift_mulai','Mulai shift','time'],['shift_selesai','Selesai shift','time'],['status','Status','select',['Tersedia','Tidak Tersedia']]],
+ customer:[['nomor_indihome','Nomor IndiHome','text'],['no_telepon','Nomor telepon','tel'],['nama','Nama customer','text'],['jalan','Nama jalan','text'],['nomor_rumah','Nomor rumah','text'],['kecamatan','Kecamatan','select',KEC],['kabupaten','Kabupaten','readonly']],
+ teknisi:[['kode_teknisi','Kode teknisi','text'],['nama','Nama teknisi','text'],['wilayah_utama','Wilayah utama','text'],['spesialisasi','Spesialisasi','text'],['no_hp','Nomor HP','tel']]
+};
+const keys={cs:'username',customer:'nomor_indihome',teknisi:'kode_teknisi'};
+let rows=[];
+const $=id=>document.getElementById(id);
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function label(f){return f[1]}
+function render(){
+ const q=$('search').value.toLowerCase(), kec=TYPE==='customer'?$ ('filterKecamatan').value:'';
+ const filtered=rows.filter(r=>(!kec||r.kecamatan===kec)&&Object.values(r).join(' ').toLowerCase().includes(q));
+ $('thead').innerHTML='<tr>'+configs[TYPE].map(f=>'<th>'+esc(label(f))+'</th>').join('')+(TYPE==='teknisi'?'<th>Ketersediaan</th>':'')+'<th>Aksi</th></tr>';
+ $('tbody').innerHTML=filtered.map(r=>'<tr>'+configs[TYPE].map(f=>'<td>'+esc(r[f[0]])+'</td>').join('')+(TYPE==='teknisi'?'<td>'+esc(r.ketersediaan||'Tidak Aktif')+'</td>':'')+'<td><div class="actions"><button class="btn gray" onclick="editRow(\''+esc(r[keys[TYPE]])+'\')">Edit</button><button class="btn danger" onclick="removeRow(\''+esc(r[keys[TYPE]])+'\')">Hapus</button></div></td></tr>').join('');
+ $('info').textContent='Menampilkan '+filtered.length+' dari '+rows.length+' data.';
+}
+async function load(){const r=await fetch('/api/data/'+TYPE);if(r.status===401){location.href='/login';return}rows=await r.json();render()}
+function openForm(row=null){
+ $('fields').replaceChildren();$('error').textContent='';$('title').textContent=row?'Edit data':'Tambah data';$('oldKey').value=row?row[keys[TYPE]]:'';
+ configs[TYPE].forEach(f=>{
+  const wrap=document.createElement('label');wrap.textContent=f[1];
+  let el;
+  if(f[2]==='select'){el=document.createElement('select');f[3].forEach(v=>el.add(new Option(v,v)))}
+  else {el=document.createElement('input');el.type=f[2];}
+  el.id='f_'+f[0];el.name=f[0];
+  if(f[2]==='readonly'){el.value='Bungo';el.readOnly=true}
+  else if(row)el.value=row[f[0]]||'';
+  else if(f[0]==='kabupaten')el.value='Bungo';
+  if(row&&f[0]===keys[TYPE])el.readOnly=true;
+  wrap.append(el);$('fields').append(wrap);
+ });
+ $('modal').classList.add('show');
+}
+function editRow(key){const row=rows.find(r=>String(r[keys[TYPE]])===String(key));if(row)openForm(row)}
+function closeForm(){$('modal').classList.remove('show')}
+async function save(e){
+ e.preventDefault();$('saveBtn').disabled=true;const data={};configs[TYPE].forEach(f=>data[f[0]]=$('f_'+f[0]).value);
+ const old=$('oldKey').value;const url=old?'/api/data/'+TYPE+'/'+encodeURIComponent(old):'/api/data/'+TYPE;
+ try{const r=await fetch(url,{method:old?'PUT':'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});const j=await r.json();if(!r.ok)throw Error(j.error||'Gagal menyimpan');closeForm();await load()}
+ catch(err){$('error').textContent=err.message}finally{$('saveBtn').disabled=false}
+}
+async function removeRow(key){if(!confirm('Hapus data ini?'))return;const r=await fetch('/api/data/'+TYPE+'/'+encodeURIComponent(key),{method:'DELETE'});const j=await r.json();if(!r.ok){alert(j.error||'Gagal menghapus');return}load()}
+async function logout(){await fetch('/cs/logout',{method:'POST'});location.href='/login'}
+load();
+</script>
+<footer class="site-footer">
+ <div class="footer-inner">
+  <div class="footer-main">
+   <div class="footer-title">IndiHome Helpdesk · Kabupaten Bungo</div>
+   <nav class="footer-links" aria-label="Navigasi footer">
+    <a href="/">Beranda</a>
+    <a href="/cs">Dashboard</a>
+    <a href="/cs/data/cs">Data CS</a>
+    <a href="/cs/data/customer">Data Customer</a>
+    <a href="/cs/data/teknisi">Data Teknisi</a>
+    <a href="/pelanggan">Portal Pelanggan</a>
+    <a href="/login">Portal Login</a>
+   </nav>
+   <div class="copyright">© 2026 IndiHome Helpdesk · Sistem Pengelolaan Keluhan dan Data Operasional</div>
+  </div>
+  <img class="footer-logo" src="{{ url_for('static', filename='Telkom.png') }}" alt="Logo Telkom">
+ </div>
+</footer>
+</body></html>
