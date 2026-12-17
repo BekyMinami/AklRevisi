@@ -1,0 +1,101 @@
+﻿id,keluhan,kategori_diharapkan,butuh_teknisi
+1,"Koneksi internet di rumah sangat lambat sejak pagi, bahkan membuka halaman sederhana membutuhkan waktu lama.",Teknis,Ya
+2,"WiFi lemot banget dari tadi malam, padahal perangkat yang terhubung cuma dua.",Teknis,Ya
+3,Mohon dilakukan pemeriksaan karena kecepatan internet tidak sesuai dengan paket yang saya gunakan.,Teknis,Ya
+4,Kecepatan download turun drastis setiap sore dan video sering berhenti untuk buffering.,Teknis,Ya
+5,"Internet gk bs dipakai dengan lancar, buka aplikasi saja muter terus.",Teknis,Ya
+6,"Saya sudah restart modem, tetapi koneksi tetap lambat dan ping saat bermain gim tinggi.",Teknis,Ya
+7,"Jaringan terasa lambat setelah hujan deras kemarin, mohon dicek kondisi jaringan di lokasi saya.",Teknis,Ya
+8,"Kecepatan WiFi hanya sekitar 2 Mbps, padahal paket berlangganan jauh lebih tinggi.",Teknis,Ya
+9,Koneksi sering melambat ketika malam hari sehingga rapat video menjadi terganggu.,Teknis,Ya
+10,"Internet rumah lemot, apakah ada gangguan jaringan di wilayah saya?",Teknis,Ya
+11,"Saya menerima tagihan sesuai paket, tetapi kecepatan internet yang didapat jauh di bawah paket tersebut.",Teknis + Pembayaran,Ya
+12,"Sudah bayar paket 50 Mbps, tapi hasil speedtest cuma 3 Mbps. Tolong cek layanan dan tagihan saya.",Teknis + Pembayaran,Ya
+13,Mohon bantuan karena internet lambat dan saya ingin memastikan paket yang ditagihkan sudah benar.,Teknis + Pembayaran,Ya
+14,"Sejak paket saya diperpanjang, koneksi justru makin lambat. Bisa diperiksa teknisi?",Teknis + Layanan,Ya
+15,Internet lemot terus dan laporan saya sebelumnya belum mendapat tindak lanjut.,Teknis + Layanan,Ya
+16,"Saya kecewa karena koneksi lambat sudah beberapa hari, tetapi belum ada penjelasan dari petugas.",Teknis + Layanan,Ya
+17,Apakah ada informasi umum mengenai penyebab internet IndiHome melambat akhir-akhir ini?,Umum,Tidak
+18,Bagaimana cara mengecek kecepatan internet yang benar melalui ponsel?,Umum,Tidak
+19,Saya ingin mengetahui apakah posisi modem dapat memengaruhi kecepatan WiFi.,Umum,Tidak
+20,Tolong jelaskan perbedaan kecepatan download dan upload pada paket internet.,Umum,Tidak
+21,Internet tidak dapat digunakan sejak siang dan lampu LOS pada modem menyala merah.,Teknis,Ya
+22,"Wifi mati total, indikator LOS merah terus. Mohon kirim teknisi untuk pengecekan.",Teknis,Ya
+23,"Koneksi terputus dan lampu PON berkedip, sedangkan LOS tidak padam.",Teknis,Ya
+24,"Sejak kabel dekat rumah tersenggol kendaraan, internet langsung mati dan modem menunjukkan LOS merah.",Teknis,Ya
+25,"Gk ada internet sama sekali, modem sudah dimatikan lalu dinyalakan tetapi tetap LOS.",Teknis,Ya
+26,Mohon pemeriksaan jaringan karena seluruh perangkat di rumah tidak bisa terhubung ke internet.,Teknis,Ya
+27,"Lampu LOS merah sejak tadi pagi setelah hujan, telepon rumah juga tidak berfungsi.",Teknis,Ya
+28,"Internet tiba-tiba putus total, lampu indikator optik berkedip merah secara terus-menerus.",Teknis,Ya
+29,Kabel fiber terlihat longgar di dekat modem dan sekarang koneksi tidak tersambung.,Teknis,Ya
+30,Mohon jadwalkan kunjungan teknisi karena modem menyala normal tetapi indikator LOS merah.,Teknis,Ya
+31,Internet mati padahal tagihan bulan ini sudah saya lunasi kemarin.,Teknis + Pembayaran,Ya
+32,"Lampu LOS merah dan aplikasi menyatakan akun saya terisolir, padahal saya sudah membayar.",Teknis + Pembayaran,Ya
+33,Koneksi terputus setelah pembayaran berhasil; mohon cek jaringan sekaligus status pembayaran.,Teknis + Pembayaran,Ya
+34,"Internet mati total dan saya sudah menghubungi layanan pelanggan, tetapi belum ada solusi.",Teknis + Layanan,Ya
+35,LOS merah selama dua hari dan petugas belum datang meski laporan sudah dibuat.,Teknis + Layanan,Ya
+36,Saya kesulitan menghubungi customer service saat internet rumah mati total.,Teknis + Layanan,Ya
+37,Apa arti lampu LOS merah pada modem fiber optik?,Umum,Tidak
+38,Bagaimana cara melaporkan gangguan internet melalui aplikasi MyTelkomsel?,Umum,Tidak
+39,Apakah modem perlu tetap dinyalakan ketika terjadi gangguan jaringan di area rumah?,Umum,Tidak
+40,Saya ingin tahu dokumen apa yang diperlukan saat membuat laporan gangguan internet.,Umum,Tidak
+41,Koneksi WiFi sering terputus beberapa menit lalu tersambung kembali dengan sendirinya.,Teknis,Ya
+42,"Wifi di kamar belakang sinyalnya lemah banget, padahal modem ada di ruang tengah.",Teknis,Ya
+43,Jaringan wireless tidak stabil; perangkat yang jauh dari router sering kehilangan koneksi.,Teknis,Ya
+44,"WiFi mtd putus nyambung terus, terutama kalau dipakai lebih dari tiga perangkat.",Teknis,Ya
+45,Mohon pemeriksaan router karena sinyal WiFi hilang secara berkala meskipun lampu modem normal.,Teknis,Ya
+46,"Internet lancar melalui kabel LAN, tetapi koneksi WiFi sering terputus.",Teknis,Ya
+47,Sinyal WiFi hanya satu bar di lantai atas dan sering tidak bisa digunakan untuk bekerja.,Teknis,Ya
+48,"Setiap kali microwave digunakan, koneksi WiFi terasa terganggu dan perangkat terputus.",Teknis,Ya
+49,WiFi tersambung tetapi sering muncul pesan tidak ada akses internet pada ponsel.,Teknis,Ya
+50,Mohon dicek karena router sering kehilangan koneksi ke perangkat secara tiba-tiba.,Teknis,Ya
+51,WiFi sering putus setelah saya membayar biaya penggantian perangkat bulan ini.,Teknis + Pembayaran,Ya
+52,Sinyal WiFi lemah dan saya ingin memastikan biaya sewa perangkat tambahan sudah masuk tagihan.,Teknis + Pembayaran,Ya
+53,"Koneksi wireless putus-putus sejak pergantian paket, mohon dibantu pemeriksaan layanan.",Teknis + Layanan,Ya
+54,"Saya sudah beberapa kali melapor soal jangkauan WiFi, tetapi belum ada tindak lanjut.",Teknis + Layanan,Ya
+55,WiFi sering terputus dan customer service belum menjelaskan apakah router perlu diganti.,Teknis + Layanan,Ya
+56,Bagaimana cara mengubah posisi router agar jangkauan WiFi lebih merata?,Umum,Tidak
+57,Apakah tembok beton dapat mengurangi kekuatan sinyal WiFi di rumah?,Umum,Tidak
+58,"Apa perbedaan WiFi 2,4 GHz dan 5 GHz untuk penggunaan sehari-hari?",Umum,Tidak
+59,Saya ingin mengetahui cara melihat jumlah perangkat yang sedang tersambung ke WiFi.,Umum,Tidak
+60,Apakah penggunaan repeater dapat membantu memperluas jangkauan jaringan rumah?,Umum,Tidak
+61,"Tagihan bulan ini lebih besar dari biasanya, mohon rincian biaya tambahan yang dikenakan.",Pembayaran,Tidak
+62,"Saya sudah membayar tagihan melalui mobile banking, tetapi status pembayaran masih belum berubah.",Pembayaran,Tidak
+63,"Terdapat denda keterlambatan pada tagihan saya, padahal pembayaran dilakukan sebelum jatuh tempo.",Pembayaran,Tidak
+64,Akun internet saya terisolir meskipun bukti pembayaran sudah saya kirimkan.,Pembayaran,Tidak
+65,Pembayaran bulan ini terdebet dua kali dari rekening yang sama. Bagaimana proses pengembaliannya?,Pembayaran,Tidak
+66,Mohon cek transaksi saya karena nominal tagihan berbeda dengan jumlah yang tertera pada bulan lalu.,Pembayaran,Tidak
+67,Saya ingin meminta salinan invoice untuk pembayaran layanan internet bulan November.,Pembayaran,Tidak
+68,Kenapa ada biaya administrasi tambahan pada tagihan IndiHome saya?,Pembayaran,Tidak
+69,Saya telat membayar satu hari dan dikenakan denda. Mohon informasi dasar perhitungannya.,Pembayaran,Tidak
+70,"Status pembayaran di aplikasi masih tertunggak, padahal struk transaksi menunjukkan berhasil.",Pembayaran,Tidak
+71,"Internet saya terisolir karena tagihan belum tercatat, padahal pembayaran sudah berhasil dilakukan.",Teknis + Pembayaran,Ya
+72,"Setelah membayar tunggakan, koneksi belum aktif kembali dan modem tidak mendapat akses internet.",Teknis + Pembayaran,Ya
+73,Tagihan sudah lunas tetapi layanan masih mati. Mohon cek status akun dan koneksi jaringan.,Teknis + Pembayaran,Ya
+74,"Saya ditagih dua kali dan layanan internet sempat terisolir, mohon bantu periksa keduanya.",Teknis + Pembayaran,Ya
+75,Mohon bantuan karena pembayaran sudah terkonfirmasi tetapi internet tetap tidak bisa digunakan.,Teknis + Pembayaran,Ya
+76,Bagaimana cara melihat rincian tagihan dan riwayat pembayaran di aplikasi resmi?,Umum,Tidak
+77,Kapan batas waktu pembayaran bulanan agar layanan tidak terkena isolir?,Umum,Tidak
+78,Apa yang harus disiapkan untuk mengajukan pengembalian dana atas pembayaran ganda?,Umum,Tidak
+79,Apakah denda keterlambatan akan muncul otomatis pada tagihan berikutnya?,Umum,Tidak
+80,Saya ingin mengetahui metode pembayaran apa saja yang tersedia untuk pelanggan IndiHome.,Umum,Tidak
+81,Saya ingin menaikkan paket internet dari 30 Mbps menjadi 50 Mbps. Mohon informasi prosesnya.,Layanan,Tidak
+82,Mohon bantu proses penurunan paket karena kebutuhan internet di rumah sudah berkurang.,Layanan,Tidak
+83,Saya akan pindah rumah ke alamat baru dan ingin memindahkan layanan internet yang sekarang.,Layanan,Tidak
+84,Bagaimana prosedur pemasangan IndiHome baru untuk rumah yang belum memiliki jaringan fiber?,Layanan,Tidak
+85,Saya ingin menambahkan layanan IPTV pada paket internet yang sedang digunakan.,Layanan,Tidak
+86,STB televisi tidak bisa menampilkan siaran setelah perangkat dinyalakan ulang.,Teknis,Ya
+87,Layar IPTV menampilkan pesan no signal meskipun modem dan televisi sudah menyala.,Teknis,Ya
+88,Remote STB tidak merespons dan perangkat TV tidak dapat membuka menu layanan.,Teknis,Ya
+89,Mohon pengecekan karena layanan IPTV sering berhenti dan gambar menjadi patah-patah.,Teknis,Ya
+90,"Setelah pemasangan STB baru, perangkat tidak dapat terhubung ke jaringan rumah.",Teknis,Ya
+91,"Saya ingin mengganti paket, tetapi tagihan bulan berjalan masih memuat biaya paket lama dan baru.",Teknis + Pembayaran,Tidak
+92,"Saya sudah mengajukan pindah alamat, tetapi jadwal kunjungan pemasangan ulang belum dikonfirmasi.",Teknis + Layanan,Ya
+93,Pemasangan baru belum selesai karena kabel fiber belum ditarik sampai rumah. Mohon tindak lanjut.,Teknis + Layanan,Ya
+94,"Saya meminta penambahan STB, tetapi perangkat yang diterima tidak dapat diaktifkan oleh petugas.",Teknis + Layanan,Ya
+95,"Perubahan paket sudah disetujui, tetapi kecepatan dan layanan yang aktif masih menggunakan paket sebelumnya.",Teknis + Layanan,Ya
+96,Apa saja pilihan paket internet yang tersedia untuk pelanggan baru?,Umum,Tidak
+97,Berapa lama biasanya proses pemindahan layanan internet ke alamat baru?,Umum,Tidak
+98,Apakah pelanggan dapat menggunakan STB sendiri untuk menikmati layanan IPTV?,Umum,Tidak
+99,Dokumen apa yang diperlukan untuk mengajukan pemasangan internet di rumah baru?,Umum,Tidak
+100,Saya ingin mengetahui apakah perubahan paket dapat diajukan melalui aplikasi tanpa datang ke kantor layanan.,Umum,Tidak

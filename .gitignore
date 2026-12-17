@@ -1,6 +1,9 @@
 .venv/
+venv/
 __pycache__/
-chroma_db/
-.envdata/tickets_clean.csv
+*.py[cod]
 .env
 .env.*
+!.env.example
+chroma_db/
+data/tickets_clean.csv

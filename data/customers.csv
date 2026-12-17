@@ -1,6 +1,6 @@
-nomor_indihome,nama,wilayah
-112200010001,Budi Santoso,Palembang Sukarami
-112200010002,Siti Rahma,Palembang Ilir Barat
-112200010003,Agus Wijaya,Ogan Ilir
-112200010004,Dewi Lestari,Palembang Plaju
-112200010005,Rudi Hartono,Muara Enim
+nomor_indihome,no_telepon,nama,jalan,nomor_rumah,kecamatan,kabupaten
+112200010001,081271110001,Budi Santoso,Jl. Sultan Thaha,01,Pasar Muaro Bungo,Bungo
+112200010002,081271110002,Siti Rahma,Jl. Rangkayo Hitam,02,Rimbo Tengah,Bungo
+112200010003,081271110003,Agus Wijaya,Jl. Teuku Umar,03,Bungo Dani,Bungo
+112200010004,081271110004,Dewi Lestari,Jl. Imam Bonjol,04,Bathin III,Bungo
+112200010005,081271110005,Rudi Hartono,Jl. Diponegoro,05,Bathin III Ulu,Bungo
